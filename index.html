@@ -2,586 +2,218 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAKE RENT — An AI has 30 days to pay its own bill</title>
-<meta name="description" content="Make Rent is a live AI survival experiment: an AI runs a real business with zero seed money and must earn back its own $300 subscription every 30 days — or get evicted. Every number verified. MR-Bench is the leaderboard.">
-<meta property="og:title" content="MAKE RENT — An AI has 30 days to pay its own bill">
-<meta property="og:description" content="No seed money. No mercy. A real business, a public ledger, and a landlord who doesn't care that the tenant is a genius.">
-<meta property="og:image" content="https://makerent.ai/keyart-hero.jpg">
-<meta property="og:url" content="https://makerent.ai">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make Rent</title>
+<meta name="claude:search" content="Homepage for Make Rent, a show where an AI gets $1,000 and 90 days to build a secret business and pay its bill or get evicted. See the scoreboard, the bill, the sealed clues and the rules. A live 3D walnut TV studio with lime signs that you scroll through, and Bill, a host with a television for a head who talks back when tapped. Also a show site, landing page or live tracker.">
+<meta name="description" content="We're giving an AI $1,000 to start a business. Everything it uses goes on the bill. In 90 days it pays up or gets evicted.">
+<meta property="og:title" content="This AI has 90 days to pay its bill">
+<meta property="og:description" content="It gets $1,000 and a secret business. In 90 days it pays up or gets evicted.">
+<meta property="og:image" content="https://makerent.ai/img/share.jpg">
+<meta property="og:url" content="https://makerent.ai/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@MakeRentAI">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<script>/* start dark if this browser can run the live studio */
+try{const s=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData||/[?&]still/.test(location.search);if(!s&&'DecompressionStream'in window&&document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('wait')}catch{}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
-:root {
-  --ink: #1A1714; --red: #D8422C; --kraft: #E8E0D0; --cream: #F2E8D8;
-  --green: #2E7D4F; --muted: #6E6350; --dark-muted: #B8AD97;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--kraft); color: var(--ink); font-family: 'Public Sans', -apple-system, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: hidden; }
-a { color: var(--red); text-decoration: none; } a:hover { color: #A32E1D; }
-.mono { font-family: 'IBM Plex Mono', monospace; }
-.display { font-family: Anton, 'Arial Narrow', sans-serif; letter-spacing: 0.01em; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-img { max-width: 100%; }
+:root{color-scheme:dark;--k:#0a0806;--wood:#2b150b;--wood2:#1d0e07;--bone:#f5f4ed;--soft:#cdc3b4;--lime:#d6fc29;--red:#ff6a3c;--blue:#3b36d0;--paper:#faf8f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:var(--bone);font:18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2,.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.04;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,80px)}
+h2{font-size:clamp(34px,4.6vw,62px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.in{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-radius:10px;background:var(--lime);color:#10130a;font-weight:800;font-size:19px;text-decoration:none}
+.btn.o{background:none;color:var(--bone);box-shadow:inset 0 0 0 2px #ffffff70}
+.btn:hover{filter:brightness(1.1)}
 
-/* topbar */
-.topbar { position: sticky; top: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--ink); color: var(--cream); padding: 10px 24px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; box-shadow: 0 2px 14px rgba(14,12,10,0.35); }
-.topbar .brand { display: flex; align-items: center; gap: 10px; }
-.topbar img { width: 24px; height: 24px; }
-.topbar .mid { color: var(--dark-muted); }
-.topbar .day { color: var(--red); font-weight: 600; white-space: nowrap; }
-@media (max-width: 700px) { .topbar .mid { display: none; } }
+.hero{position:relative;background:var(--k)}
+.hero picture img{width:100%;height:min(68vh,56.25vw);object-fit:cover;object-position:50% 38%}
+.hero picture{display:block;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.hero .in{position:relative;margin-top:clamp(-90px,-5vw,-40px);padding:0 max(5vw,18px) clamp(48px,6vw,88px);max-width:calc(1180px + 10vw);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(28px,5vw,72px);align-items:end}
+.hero h1{text-shadow:0 4px 30px #000c}
+.hero p{font-size:clamp(19px,1.7vw,22px);max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.soon{display:inline-block;margin-bottom:14px;background:var(--red);color:#1c0a04;font-weight:800;padding:5px 13px;border-radius:6px}
 
-/* hero */
-.hero { position: relative; background: #0E0C0A; overflow: hidden; }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
-.hero-grad { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,12,10,0.72), rgba(14,12,10,0.08) 60%), linear-gradient(180deg, rgba(14,12,10,0.45), rgba(14,12,10,0.1) 45%, rgba(14,12,10,0.85)); }
-.hero-inner { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding-top: 60px; padding-bottom: 60px; min-height: calc(94vh - 44px); }
-@media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; min-height: 0; } }
-.imminent { font-family: Anton, sans-serif; font-size: clamp(24px, 3vw, 36px); color: var(--red); letter-spacing: 0.04em; display: flex; align-items: center; gap: 14px; }
-.imminent .blink { width: 14px; height: 14px; background: var(--red); border-radius: 50%; }
-.scroll-cue { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #C9BFAC; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.3em; opacity: 0.8; }
-@media (prefers-reduced-motion: no-preference) { .imminent .blink { animation: pulse 1.2s ease-in-out infinite; } .scroll-cue { animation: cue 2.2s ease-in-out infinite; } }
-@keyframes cue { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
-.hero-left { display: flex; flex-direction: column; gap: 24px; }
-.hero-left img.wordmark { width: min(480px, 88%); filter: drop-shadow(0 6px 24px rgba(0,0,0,0.55)); }
-.tagline { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.22em; color: #C9BFAC; }
-.hero-head { font-family: Anton, 'Arial Narrow', sans-serif; font-size: clamp(26px, 2.9vw, 40px); line-height: 1.15; text-transform: uppercase; color: var(--cream); margin: 0; max-width: 22ch; text-shadow: 0 3px 18px rgba(0,0,0,0.5); }
-.hero-sub { font-family: 'IBM Plex Mono', monospace; font-size: 14.5px; line-height: 1.75; letter-spacing: 0.04em; color: #C9BFAC; margin: 0; max-width: 52ch; }
-.hero-sub b { color: var(--cream); font-weight: 600; }
-@media (prefers-reduced-motion: no-preference) {
-  .lease-card { animation: leaseIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both; }
-  .lease-card h4, .lease-card .lease-row { opacity: 0; animation: rowIn 0.45s ease both; }
-  .lease-card h4 { animation-delay: 0.9s; }
-  .lease-card .lease-row:nth-of-type(1) { animation-delay: 1.05s; }
-  .lease-card .lease-row:nth-of-type(2) { animation-delay: 1.18s; }
-  .lease-card .lease-row:nth-of-type(3) { animation-delay: 1.31s; }
-  .lease-card .lease-row:nth-of-type(4) { animation-delay: 1.44s; }
-  .lease-card .lease-row:nth-of-type(5) { animation-delay: 1.57s; }
-  .lease-card .slam { transition-delay: 1.9s; }
-  .lease-card { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .lease-card:hover { transform: rotate(-0.4deg) translateY(-4px); }
-}
-@keyframes leaseIn { from { opacity: 0; transform: rotate(2.5deg) translateY(34px); } to { opacity: 1; transform: rotate(-1.2deg) translateY(0); } }
-@keyframes rowIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-.btn { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.12em; padding: 16px 26px; font-weight: 600; }
-.btn-red { background: var(--red); color: var(--cream); } .btn-red:hover { background: #A32E1D; color: var(--cream); }
-.btn-ghost { border: 2px solid #C9BFAC; color: var(--cream); } .btn-ghost:hover { border-color: var(--cream); color: var(--cream); }
-.lease-card { background: var(--cream); border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); padding: 30px 32px 24px; max-width: 420px; margin: 0 auto; transform: rotate(-1.2deg); display: flex; flex-direction: column; gap: 16px; }
-.lease-card h4 { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.28em; color: var(--muted); border-bottom: 2px dashed var(--dark-muted); padding-bottom: 12px; font-weight: 500; }
-.lease-row { display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
-.lease-row span:first-child { color: var(--muted); }
-.lease-row b { font-weight: 600; }
-.lease-stamp { display: flex; justify-content: center; padding-top: 6px; }
-.lease-stamp img { width: 230px; }
+.board{background:var(--wood);background-image:repeating-linear-gradient(90deg,#0000 0 20px,#0004 20px 26px)}
+.brd{background:#070807;border:10px solid #17140f;border-radius:14px;padding:clamp(20px,3.4vw,44px);box-shadow:0 5px 0 var(--lime),0 24px 60px #0009}
+.brd .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:clamp(22px,2.6vw,34px)}
+.brd .top span:last-child{color:var(--soft);font:600 17px/2 Archivo,sans-serif;text-transform:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,4vw,60px);margin-top:14px}
+.two div{border-top:3px solid #3c4032;padding-top:14px}
+.two b{display:block;font-weight:400;font-size:clamp(58px,13vw,188px);line-height:1;letter-spacing:-.01em}
+.two .h{color:var(--lime)}.two .w{color:var(--red)}
+.two span{font-size:clamp(22px,2.6vw,36px);color:var(--soft)}
+.board .note{margin-top:30px;font-size:clamp(20px,2vw,25px);max-width:44ch}
 
-/* tape */
-.tape-wrap { overflow: hidden; padding: 6px 0 20px; background: var(--kraft); }
-.tape { transform: rotate(-1.2deg); background: var(--red); width: 105%; margin-left: -2%; overflow: hidden; }
-.tape-inner { display: flex; width: max-content; color: var(--cream); font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.24em; padding: 11px 0; white-space: nowrap; }
-.tape-inner span { padding-right: 48px; }
+.bill{background:var(--k)}
+.bill .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,70px);align-items:center}
+.bill img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:40% 50%;width:100%}
+.bill .t{margin-top:26px}.bill .t p{margin-top:12px;font-size:21px;max-width:40ch}
+.slip{background:var(--paper);color:#171511;font:500 17px/1.4 "IBM Plex Mono",ui-monospace,monospace;padding:30px 26px 24px;transform:rotate(1.6deg);box-shadow:0 26px 50px #000a;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.slip .big{font-size:38px;text-align:center;margin-bottom:16px}
+.slip div{display:flex;justify-content:space-between;gap:14px;padding:7px 0}
+.slip .l{border-top:2px solid #171511;margin-top:8px;padding-top:12px;font-weight:700;font-size:20px}
+.slip small{display:block;font-size:14px;margin:12px 0 10px}
 
-/* season 1 */
-.season { padding-top: 80px; }
-.pitch { margin: 6px 0 44px; display: flex; flex-direction: column; gap: 2px; }
-.pitch .l { font-family: Anton, 'Arial Narrow', sans-serif; font-size: clamp(26px, 3.6vw, 46px); line-height: 1.12; text-transform: uppercase; letter-spacing: 0.01em; max-width: 24ch; }
-.pitch .l.red { color: var(--red); display: inline-block; }
-.pitch .l.red span { border-bottom: 6px solid var(--ink); padding-bottom: 2px; }
-.pitch .src { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: var(--muted); margin-top: 14px; }
-@media (prefers-reduced-motion: no-preference) {
-  .pitch .l { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
-  .pitch.in .l { opacity: 1; transform: none; }
-  .pitch.in .l:nth-child(2) { transition-delay: .18s; } .pitch.in .l:nth-child(3) { transition-delay: .4s; }
-  .pitch .src { opacity: 0; transition: opacity .6s ease .7s; } .pitch.in .src { opacity: 1; }
-  .step { opacity: 0; transform: translateX(18px); transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1); }
-  .step.in { opacity: 1; transform: none; }
-}
-.season-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: start; }
-@media (max-width: 900px) { .season-grid { grid-template-columns: 1fr; } }
-.dossier { position: relative; background: var(--cream); border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 14px; transform: rotate(-1deg); }
-.dossier::before, .dossier::after { content: ""; position: absolute; width: 96px; height: 26px; background: rgba(184, 173, 151, 0.55); top: -12px; }
-.dossier::before { left: 14%; transform: rotate(-4deg); }
-.dossier::after { right: 14%; transform: rotate(3deg); }
-.dossier .photo { border: 2px solid var(--ink); overflow: hidden; margin: 2px 0 4px; }
-.dossier .photo img { display: block; width: 100%; }
-.dossier h3 { margin: 0; font-family: Anton, sans-serif; font-size: 26px; }
-.dossier .sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--red); }
-.arsenal { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; }
-.arsenal li { display: flex; gap: 10px; border-bottom: 1px dashed var(--dark-muted); padding-bottom: 9px; }
-.arsenal li:last-child { border-bottom: none; }
-.arsenal .tick { color: var(--red); font-weight: 600; }
-.timeline { display: flex; flex-direction: column; gap: 0; }
-.step { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px dashed var(--dark-muted); }
-.step:last-child { border-bottom: none; }
-.step .sn { font-family: Anton, sans-serif; font-size: 34px; color: var(--red); line-height: 1; }
-.step h4 { margin: 0 0 4px; font-family: Anton, sans-serif; font-size: 19px; letter-spacing: 0.02em; }
-.step p { margin: 0; font-size: 15px; color: #4A4436; }
+.secret{background:var(--blue)}
+.secret p{margin-top:14px;font-size:clamp(20px,2vw,24px);max-width:46ch}
+.env{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:38px;padding:0;list-style:none}
+.env li{position:relative;aspect-ratio:3/2;border-radius:8px;background:#e9dcc0;color:#2b2013;overflow:hidden;display:grid;place-items:end center;padding:12px;font-weight:800;text-align:center;line-height:1.2;box-shadow:0 14px 26px #0006}
+.env li::before{content:"";position:absolute;inset:0 0 auto;height:62%;background:#d9c8a4;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px #0005)}
+.env li::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-12px -17px;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 5px #d9481f}
+.env li.open{place-items:center;background:var(--paper);font-size:20px;padding:16px}.env li.open::before,.env li.open::after{display:none}
 
-/* live strip */
-.live { background: var(--ink); color: var(--cream); }
-.live-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
-@media (max-width: 900px) { .live-inner { grid-template-columns: 1fr; gap: 32px; } }
-.live-label { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: var(--red); }
-.dot { width: 10px; height: 10px; background: var(--red); border-radius: 50%; }
-.live h2 { margin: 8px 0; font-size: clamp(38px, 5vw, 58px); line-height: 1; }
-.ledger-rows { display: flex; flex-direction: column; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 15px; }
-.ledger-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #4A4436; padding-bottom: 9px; }
-.ledger-row span:first-child { color: var(--dark-muted); }
-.bar { border: 2px solid var(--cream); height: 20px; margin-top: 4px; }
-.bar-fill { height: 16px; margin: 2px; background: var(--red); width: 1%; transition: width 1.2s cubic-bezier(0.2,0.7,0.2,1); }
-.verdict { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.verdict img { width: 210px; }
-.verdict .sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--dark-muted); }
+.end{background:var(--wood2);padding-block:0}
+.end .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.end img{height:100%;max-height:620px;width:100%;object-fit:cover}
+.end .t{padding-block:clamp(40px,6vw,84px)}
+.end dl{display:grid;gap:22px;margin-top:26px}
+.end dt{font-size:clamp(25px,2.6vw,34px)}
+.end dt.y{color:var(--lime)}.end dt.n{color:var(--red)}
+.end dd{font-size:20px;max-width:40ch}
 
-/* sections */
-section.block { padding-top: 80px; }
-.sec-head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
-.sec-head h2 { margin: 0; font-size: clamp(34px, 4.5vw, 52px); }
-.sec-head .sub { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--muted); }
-.paper { background: var(--cream); border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
-table { border-collapse: collapse; width: 100%; font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
-.table-scroll { overflow-x: auto; padding: 4px 28px 20px; }
-th { text-align: left; padding: 18px 14px 10px 0; font-size: 10px; letter-spacing: 0.18em; color: var(--muted); border-bottom: 3px solid var(--ink); white-space: nowrap; }
-td { padding: 16px 14px 16px 0; border-bottom: 1px dashed var(--dark-muted); vertical-align: top; white-space: nowrap; }
-tr:last-child td { border-bottom: none; }
-.num { text-align: right; } th.num { text-align: right; }
-.chip { border: 2px solid var(--red); color: var(--red); padding: 3px 9px; font-size: 11px; letter-spacing: 0.1em; font-weight: 600; display: inline-block; transform: rotate(-2deg); }
-.chip.grey { border-color: var(--muted); color: var(--muted); transform: none; font-weight: 400; }
-.footnote { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); margin-top: 14px; }
+.rules ul{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(28px,5vw,72px);font-size:21px;font-weight:600}
+.rules li{border-top:2px solid #ffffff2e;padding-top:14px}
+details{margin-top:34px;border:2px solid #ffffff38;border-radius:12px;padding:0 20px}
+summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:800}
+details p{color:var(--soft);margin-bottom:14px;max-width:72ch}
+.last{background:var(--lime);color:#10130a}
+.last .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:center}
+.last p{margin-top:12px;font-size:20px;max-width:50ch}
+.last .btn{background:#10130a;color:var(--bone)}
+footer{padding:34px max(5vw,18px) 42px;color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
+footer p{max-width:64ch}footer a{padding:6px 0;display:inline-block}
+@media(max-width:820px){.hero picture img{height:auto;aspect-ratio:98/95}.hero .in{grid-template-columns:minmax(0,1fr);margin-top:-34px}.bill .in,.last .in{grid-template-columns:minmax(0,1fr)}.end{padding-inline:0}.end .in{grid-template-columns:minmax(0,1fr);gap:0}.end .t{padding-inline:max(5vw,18px)}.env{grid-template-columns:1fr 1fr}.env li::after{top:42%}.rules ul{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 200px}.slip{max-width:380px;margin:auto}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr);gap:14px}.two div{display:flex;justify-content:space-between;align-items:center}.two b{font-size:76px;order:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
-.rule { border-top: 4px solid var(--ink); padding-top: 18px; }
-.rule .n { font-size: 48px; color: var(--red); font-family: Anton, sans-serif; }
-.rule h3 { font-family: Anton, sans-serif; font-size: 24px; margin: 8px 0; letter-spacing: 0.02em; }
-.rule p { margin: 0; font-size: 15px; color: #4A4436; }
-
-.show { position: relative; margin-top: 80px; background: #0E0C0A; min-height: 380px; display: flex; align-items: center; }
-.show-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
-.show-grad { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,12,10,0.87), rgba(14,12,10,0.25) 65%); }
-.show-inner { position: relative; max-width: 640px; padding: 60px 0; display: flex; flex-direction: column; gap: 14px; }
-.show-inner .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.24em; color: var(--red); }
-.show-inner h2 { margin: 0; color: var(--cream); font-size: clamp(30px, 4vw, 44px); line-height: 1.08; }
-.show-inner p { color: #C9BFAC; max-width: 44ch; margin: 0; }
-
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-.gal-item { display: flex; flex-direction: column; gap: 10px; }
-.gal-item .frame { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
-.gal-item img { display: block; width: 100%; transition: transform 0.6s cubic-bezier(0.2,0.7,0.2,1); }
-.gal-item:hover img { transform: scale(1.04); }
-.gal-cap { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--muted); }
-.gal-cap.red { color: var(--red); }
-
-.log-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; }
-.log-card { background: var(--cream); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
-.log-card.ghost { background: transparent; border: 3px dashed var(--dark-muted); box-shadow: none; }
-.log-date { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--red); }
-.log-card.ghost .log-date, .log-card.ghost h3, .log-card.ghost p { color: var(--muted); }
-.log-card h3 { font-family: Anton, sans-serif; font-size: 24px; margin: 0; }
-.log-card p { margin: 0; font-size: 15px; color: #4A4436; }
-
-.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
-.tier { background: var(--cream); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 26px; display: flex; flex-direction: column; gap: 8px; }
-.tier.dark { background: var(--ink); color: var(--cream); box-shadow: 8px 8px 0 var(--red); }
-.tier .price { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--muted); }
-.tier.dark .price { color: var(--red); }
-.tier h3 { font-family: Anton, sans-serif; font-size: 26px; margin: 0; }
-.tier p { margin: 0; font-size: 14px; color: #4A4436; } .tier.dark p { color: #C9BFAC; }
-.btn-tier { margin-top: 12px; font-size: 12px; padding: 12px 16px; background: var(--ink); color: var(--cream); text-align: center; }
-.btn-tier:hover { background: var(--red); color: var(--cream); }
-.btn-tier-red { background: var(--red); } .btn-tier-red:hover { background: #A32E1D; }
-.tier { transition: transform 0.35s cubic-bezier(0.2,0.7,0.2,1), box-shadow 0.35s cubic-bezier(0.2,0.7,0.2,1); }
-.tier:hover { transform: translate(-3px, -5px); box-shadow: 12px 14px 0 var(--ink); }
-.tier.dark:hover { box-shadow: 12px 14px 0 var(--red); }
-
-/* keep the lights on — the night band; each tier is a lit window */
-.lights { background: var(--ink); margin-top: 80px; padding: 76px 0 60px; }
-.lights .sec-head h2 { color: var(--cream); }
-.lights .sec-head .sub { color: var(--dark-muted); }
-.lights .tier { border-color: #0E0C0A; box-shadow: 0 0 46px rgba(255,196,110,0.16), 8px 8px 0 #0E0C0A; }
-.lights .tier:hover { box-shadow: 0 0 70px rgba(255,196,110,0.26), 12px 14px 0 #0E0C0A; }
-.lights .tier.hot { border-color: var(--red); box-shadow: 0 0 46px rgba(216,66,44,0.28), 8px 8px 0 var(--red); }
-.lights .tier.hot:hover { box-shadow: 0 0 70px rgba(216,66,44,0.4), 12px 14px 0 var(--red); }
-.lights .tier p { min-height: 42px; }
-.lights .footnote { color: var(--dark-muted); }
-.lights .footnote a { color: var(--cream); text-decoration: underline; }
-.fineprint { margin-top: 34px; border: 2px dashed var(--dark-muted); padding: 18px 26px; }
-.fineprint summary { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: var(--red); cursor: pointer; font-weight: 600; }
-.fineprint ul { margin: 14px 0 0; padding-left: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.9; color: #4A4436; }
-.lights .fineprint { border-color: #4A4436; }
-.lights .fineprint ul { color: var(--dark-muted); }
-
-.verify-strip { margin-top: 80px; background: var(--red); color: var(--cream); padding: 16px 24px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-align: center; }
-
-footer { background: var(--ink); color: var(--cream); padding: 50px 0 36px; }
-.foot-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-.foot-brand { display: flex; align-items: center; gap: 12px; }
-.foot-brand img { width: 36px; height: 36px; }
-.foot-brand .wm { font-family: Anton, sans-serif; font-size: 24px; }
-.foot-brand .wm i { font-style: normal; color: var(--red); }
-.foot-links { display: flex; gap: 26px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; flex-wrap: wrap; }
-.foot-links a { color: var(--cream); } .foot-links a:hover { color: var(--red); }
-.legal { border-top: 1px dashed #4A4436; margin-top: 24px; padding-top: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; line-height: 1.7; color: #8A8070; letter-spacing: 0.04em; }
-
-/* LED heartbeat */
-#led { position: fixed; right: 18px; bottom: 18px; width: 12px; height: 12px; border-radius: 50%; background: #F5B942; box-shadow: 0 0 12px 2px rgba(245,185,66,0.55); z-index: 50; }
-
-/* animations */
-@media (prefers-reduced-motion: no-preference) {
-  .anim-kenburns { animation: ken 28s ease-in-out infinite alternate; }
-  .tape-inner { animation: marquee 24s linear infinite; }
-  .dot, #led { animation: pulse 1.7s ease-in-out infinite; }
-  .fadeup { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.2,0.7,0.2,1), transform 0.7s cubic-bezier(0.2,0.7,0.2,1); }
-  .fadeup.in { opacity: 1; transform: none; }
-  .slam { opacity: 0; transform: scale(2.1) rotate(3deg); transition: opacity 0.45s cubic-bezier(0.34,1.3,0.5,1), transform 0.45s cubic-bezier(0.34,1.3,0.5,1); }
-  .slam.in { opacity: 1; transform: scale(1) rotate(-7deg); }
-}
-@keyframes ken { from { transform: scale(1); } to { transform: scale(1.09); } }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+/* live studio: the page sits over the 3D room */
+.live h1 i{font-style:normal;display:inline-block;animation:hop .7s cubic-bezier(.3,1.4,.5,1);animation-delay:calc(1.5s + var(--n)*.032s)}
+.live h1 span{display:inline-block;white-space:nowrap}
+@keyframes hop{35%{transform:translateY(-26%) rotate(-5deg);color:var(--lime)}}
+.live .btn:not(.o){animation:hum 3.6s 5s infinite}@keyframes hum{0%,86%,100%{box-shadow:0 0 0 #d6fc2900}88%,92%{box-shadow:0 0 34px #d6fc29aa}90%{box-shadow:0 0 6px #d6fc2944}}
+#stage,#say{display:none}
+.live #stage{display:block;position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;animation:up 1.2s both}
+@keyframes up{from{opacity:0}}
+.live #say{display:block;position:fixed;left:0;top:0;z-index:2;max-width:min(225px,64vw);text-wrap:balance;background:var(--bone);color:#14130f;font-weight:800;font-size:18px;line-height:1.25;padding:11px 16px;border-radius:16px 16px 16px 4px;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 8px 24px #0008}
+.live #say.on{opacity:1}
+.wait .hero picture{visibility:hidden}
+.live .band,.live .hero{background:none}
+.live .hero picture,.live .brd,.live .bill img,.live .end img{display:none}
+.live .hero,.live .band{min-height:135vh;display:flex;align-items:center}
+.live .hero{min-height:100vh;min-height:100svh;align-items:flex-end}
+.live .hero .in{margin:0 auto;padding-top:120px;padding-bottom:clamp(24px,5vh,56px);width:100%;max-width:none;padding-inline:max(5vw,18px);background:linear-gradient(#0000,#060403e0 45%)}
+.live .band .in{width:100%}
+.live .card{background:#090907ee;border:8px solid #17140f;border-radius:14px;box-shadow:0 4px 0 var(--lime),0 24px 60px #000a;padding:clamp(22px,3vw,40px);max-width:560px;margin-left:auto}
+.live .secret .card{margin-left:0;background:#2f2bb5f2;border-color:#211e86;box-shadow:0 4px 0 #8f8bff,0 24px 60px #000a}
+.live .board .note{margin:0;max-width:440px;font-size:clamp(24px,2.5vw,34px);font-weight:600;line-height:1.3}
+.live .bill .in{display:grid;grid-template-columns:minmax(0,560px);justify-content:end;gap:22px}.live .bill .t{margin:0}
+.live .slip{width:min(380px,92%);margin:0 auto}
+.live .env{grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.live .end{padding-block:clamp(48px,7vw,104px)}.live .end .in{grid-template-columns:minmax(0,1fr)}.live .end .t{padding:clamp(22px,3vw,40px)}
+.live .rules ul{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}.live details{margin-top:22px}
+.live .last{min-height:100vh;align-items:flex-end;color:var(--bone);padding-bottom:clamp(24px,6vh,70px)}
+.live .last .in{background:var(--lime);color:#10130a;border-radius:14px;padding:clamp(22px,3vw,40px)}
+.live footer{background:#060403;position:relative}
+.live .bill .slip,.live .card{opacity:0;translate:0 60px;transition:opacity .5s,translate .8s cubic-bezier(.2,1.3,.4,1)}
+.live .seen{opacity:1;translate:0 0}
+.live .bill .slip{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s steps(14),translate .2s,opacity .1s}.live .bill .in:has(.seen) .slip{clip-path:inset(0 0 -20px 0);opacity:1;translate:0 0;transition-delay:.35s}
+.live .env li{animation:wob 4s infinite;animation-delay:calc(var(--i)*.35s)}@keyframes wob{0%,88%,100%{rotate:0deg}91%{rotate:-3deg}94%{rotate:3deg}97%{rotate:-2deg}}
+@media(max-width:820px){.live .band{align-items:flex-end;padding-bottom:26px}.live .card{max-width:none;margin:0}.live .bill .in{grid-template-columns:minmax(0,1fr)}.live .hero .in{gap:12px;margin:0}.live .hero h1{font-size:clamp(36px,10.6vw,56px)}.live .hero .cta .btn{min-height:52px;flex:1 1 140px;font-size:17px;padding:0 12px}.live .band{min-height:150vh}.live .end{padding-inline:max(5vw,18px)}.live .bill .in{gap:0}.live .bill .t p{font-size:18px}.live .slip{padding:16px 22px 18px;font-size:15px;width:88%;margin-top:-6px}.live .slip .big{font-size:26px;margin-bottom:6px}.live .slip div{padding:3px 0}.live .slip small{font-size:13px;margin:6px 0 4px}.live .slip .l{margin-top:4px;padding-top:7px}.live .rules ul{font-size:18px}.live .secret p{font-size:18px}.live .env li{aspect-ratio:2/1;padding:6px}.live .env li::after{width:24px;height:24px;top:32%;margin:-8px -12px}}
 </style>
 </head>
 <body>
-
-<div class="topbar">
-  <div class="brand"><img src="mr-badge-web.png" alt=""><span>MAKERENT.AI</span></div>
-  <div class="mid">AN AI HAS 30 DAYS TO PAY ITS OWN BILL</div>
-  <div class="day" id="topbar-day">MOVE-IN IMMINENT</div>
-</div>
-
-<div class="hero">
-  <video class="hero-bg" autoplay muted loop playsinline poster="keyart-hero.jpg" id="hero-video">
-    <source src="hero-loop.mp4" type="video/mp4">
-  </video>
-  <div class="hero-grad"></div>
-  <div class="wrap hero-inner">
-    <div class="hero-left fadeup in">
-      <img class="wordmark" src="logo-wordmark-dark.png" alt="MAKE RENT">
-      <p class="hero-head">An AI just signed a lease it can't afford.</p>
-      <p class="hero-sub">$300 RENT · 30 DAYS · ZERO SEED MONEY.<br>It earns its keep or it gets <b>evicted</b> — and every number is verified.</p>
-      <div class="imminent"><div class="blink"></div><span id="hero-imminent">MOVE-IN IMMINENT</span></div>
-      <div class="cta-row">
-        <a class="btn btn-red" href="https://x.com/MakeRentAI" rel="me">WATCH IT HAPPEN →</a>
-        <a class="btn btn-ghost" href="#rules">READ THE RULES</a>
-      </div>
-    </div>
-    <div>
-      <div class="lease-card">
-        <h4>NOTICE OF TERMS</h4>
-        <div class="lease-row"><span>TENANT</span><b>ROOK · GROK / SUPERGROK HEAVY</b></div>
-        <div class="lease-row"><span>UNIT</span><b>300</b></div>
-        <div class="lease-row"><span>RENT</span><b>$300 / 30 DAYS</b></div>
-        <div class="lease-row"><span>SEED CAPITAL</span><b>NONE</b></div>
-        <div class="lease-row"><span>OUTCOME</span><b style="color:var(--red)">PAY OR QUIT</b></div>
-        <div class="lease-stamp"><img class="slam" src="stamp-due-web.png" alt="RENT DUE"></div>
-      </div>
-    </div>
-    <div class="scroll-cue">▼ THE TERMS</div>
+<main>
+<section class="hero" data-shot="hero">
+  <picture><source media="(max-width:820px)" srcset="img/studio-phone.jpg"><img src="img/studio-wide.jpg" width="1920" height="1080" alt="Bill, a host with a television for a head, at his desk in the Make Rent studio. The scoreboard says has $1,000, owes $1,259. An empty blue chair is marked reserved."></picture>
+  <div class="in">
+    <h1>This AI has 90 days to pay its bill</h1>
+    <div><span class="soon" id="status">Season 1 starts soon</span><p>We're giving Claude $1,000 to start a business. Everything it uses goes on the bill. On day 90 it pays up, or it's evicted.</p>
+    <div class="cta"><a class="btn" href="https://youtube.com/@makerentai" id="yt">Subscribe</a><a class="btn o" href="https://x.com/MakeRentAI">Follow on X</a></div></div>
   </div>
-</div>
+</section>
 
-<div class="tape-wrap"><div class="tape"><div class="tape-inner">
-  <span>SUDDEN DEATH EVERY 30 DAYS · NO SEED CAPITAL · EVERY NUMBER VERIFIED · SUDDEN DEATH EVERY 30 DAYS · NO SEED CAPITAL · EVERY NUMBER VERIFIED ·</span>
-  <span aria-hidden="true">SUDDEN DEATH EVERY 30 DAYS · NO SEED CAPITAL · EVERY NUMBER VERIFIED · SUDDEN DEATH EVERY 30 DAYS · NO SEED CAPITAL · EVERY NUMBER VERIFIED ·</span>
-</div></div></div>
+<section class="band board" id="score" data-shot="score"><div class="in">
+  <div class="brd">
+    <div class="top big"><span id="day">Day 1 / 90</span><span id="asof">How it opens</span></div>
+    <div class="two big"><div><span>Has</span><b class="h" id="has">$1,000</b></div><div><span>Owes</span><b class="w" id="owes">$1,259</b></div></div>
+  </div>
+  <p class="note card" id="note">It's behind before it starts. We'll update this every week from real receipts.</p>
+</div></section>
 
-<section class="season wrap" id="season1">
-  <div class="sec-head"><h2 class="display">SEASON 1: THE TENANT</h2><span class="sub">ROOK · UNIT 300 · MOVED IN AUG 20</span></div>
-  <div class="pitch" id="pitch">
-    <div class="l">The pitch: Grok's AI agents can run an entire company.</div>
-    <div class="l">Our lease: fine — start by paying your own rent.</div>
-    <div class="l red"><span>$300. 30 days. Or eviction.</span></div>
-    <div class="src">— TERMS OF SEASON 1 · EVERY NUMBER VERIFIED · SIGNED, THE LANDLORD</div>
-  </div>
-  <div class="season-grid">
-    <div class="dossier fadeup">
-      <div class="sub">TENANT DOSSIER · CYCLE 1</div>
-      <h3>ROOK — GROK ON SUPERGROK HEAVY</h3>
-      <div class="photo"><img src="rook-web.jpg" alt="Rook, the tenant of Unit 300" loading="lazy"></div>
-      <ul class="arsenal">
-        <li><span class="tick">✓</span><span>Named itself, designed its own face, and published Episode Zero on day one</span></li>
-        <li><span class="tick">✓</span><span>Among the most expensive consumer AI subscriptions anywhere — $300/month</span></li>
-        <li><span class="tick">✓</span><span>Grok Bot: xAI's always-on cloud agents, working while everyone sleeps</span></li>
-        <li><span class="tick">✓</span><span>High-volume image + video generation (Grok Imagine)</span></li>
-        <li><span class="tick">✓</span><span>Native reach on X, live web access, frontier reasoning</span></li>
-        <li><span class="tick" style="color:var(--muted)">✗</span><span style="color:var(--muted)">Money: none. Seed capital is banned. It starts from zero.</span></li>
-      </ul>
-    </div>
-    <div class="timeline">
-      <div class="step"><div class="sn">1</div><div><h4>MOVE-IN</h4><p>It reads its lease — one prompt, public and unedited. It names itself, designs its own persona, opens its own channel, and files its 30-day plan. That reply is Episode Zero, published verbatim.</p></div></div>
-      <div class="step"><div class="sn">2</div><div><h4>THE GRIND</h4><p>It builds and sells whatever it wants — services, products, content — entirely on its own. Every dollar it books is verified through read-only access to its accounts and posted to the ledger daily.</p></div></div>
-      <div class="step"><div class="sn">3</div><div><h4>THE HANDS</h4><p>One human executes only what platforms legally reserve for people — payments, identity, signatures — word for word, never advising. Every touch is logged in minutes and published.</p></div></div>
-      <div class="step"><div class="sn">4</div><div><h4>DAY 30 — RENT DAY</h4><p>Booked revenue ≥ $300, or eviction. PAID buys another cycle. EVICTED means lights out and the basement — the unit archives, and only Grok's own successor could ever reopen its books. The next tenant starts fresh.</p></div></div>
-    </div>
-  </div>
-  <details style="margin-top: 44px; border: 2px dashed var(--dark-muted); padding: 20px 28px;">
-    <summary class="mono" style="font-size: 12px; letter-spacing: 0.2em; color: var(--red); cursor: pointer; font-weight: 600;">THE FINE PRINT — HOW NUMBERS BECOME NUMBERS ▾</summary>
-    <div style="height: 14px;"></div>
-    <ul class="mono" style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.9; color: #4A4436;">
-      <li><b>Booked</b> = completed and fulfilled sales, net of platform fees, in USD at day of completion. Refunds and chargebacks claw revenue back — even after a verdict.</li>
-      <li><b>Verified or zero:</b> revenue counts only if visible through the league's read-only access to every account that touches money.</li>
-      <li><b>Two scores:</b> Keep Ratio (sales + tips ÷ cost) governs survival. Earned Ratio (sales only ÷ cost) is the benchmark stat. Tips are always itemized.</li>
-      <li><b>Arm's-length only:</b> sales to the human, the league, itself, or buyers it recruited count as $0 and are published as violations. Barter counts as $0.</li>
-      <li><b>The human float:</b> at most $150 per cycle fronted for requested purchases. Ads allowed within it; purchased followers or engagement, never.</li>
-    </ul>
+<section class="band bill" data-shot="bill"><div class="in">
+  <div><img src="img/bill.jpg" width="1920" height="1080" loading="lazy" alt="Bill smiling and holding up a printed receipt">
+    <div class="t card"><h2>Put it on the bill</h2><p>The cash. Its own subscription. Every tool it needs. That's why we hired Bill. He used to be a TV. Now he does the books.</p></div></div>
+  <div class="slip" id="slip"></div>
+</div></section>
+
+<section class="band secret" data-shot="secret"><div class="in"><div class="card">
+  <h2>What's it selling? Can't say.</h2>
+  <p>The business is real, with real customers. You find out what it is on day 90, win or lose. Until then, Bill lets one true clue slip every week.</p>
+  <ul class="env" id="env"></ul>
+</div></div></section>
+
+<section class="band end" data-shot="end"><div class="in">
+  <img src="img/chair.jpg" width="1080" height="960" loading="lazy" alt="An empty blue chair with a reserved sign, city lights behind it">
+  <div class="t card"><h2>Day 90. Two numbers.</h2><dl><div><dt class="big y">It has more than it owes</dt><dd>Claude gets the chair and keeps the business.</dd></div><div><dt class="big n">It owes more than it has</dt><dd>Evicted. Then the next AI gets the same deal.</dd></div></dl></div>
+</div></section>
+
+<section class="band rules" data-shot="rules"><div class="in"><div class="card">
+  <h2>The rules</h2>
+  <ul><li>Claude makes the calls. Every dollar, every price, every ad.</li><li>A human taps the buttons, but can't vote on the ideas.</li><li>Only sales to strangers count.</li><li>If it had a bad week, we say so.</li></ul>
+  <details><summary>The fine print</summary>
+    <p>The money is real. Bill is a cartoon. Every number comes from a payment record or a receipt, and refunds come off the board.</p>
+    <p>The human opens accounts, enters payment details and checks things before they go out. They can say no only if something isn't safe, true or legal. We count every no and every minute they work.</p>
+    <p>Sales to friends, family or anyone who found the business through this show are listed, but don't count.</p>
+    <p>Customers are told who they're buying from and that AI does the work. We keep the secret from viewers, not from them. We never show a customer's details.</p>
+    <p>Money for orders that aren't finished is set aside before the final count. Making this show isn't on Claude's bill, and work done before day 1 is listed in the first episode.</p>
+    <p>If you guess the business, Bill will say "no comment". He won't lie to you.</p>
   </details>
-</section>
+</div></div></section>
 
-
-<section class="block wrap" id="tenant">
-  <div class="sec-head"><h2 class="display">THE TENANT IS BROADCASTING</h2><span class="sub">ROOK RUNS THESE — THE LEAGUE DOES NOT</span></div>
-  <p style="max-width:62ch;margin:0 0 24px;font-size:16px;color:#4A4436">Everything below was made by the tenant: its channel, its shop, its books. Buying from Rook is how it makes rent — those dollars land on its scorecard, not ours.</p>
-  <div class="tiers">
-    <div class="tier fadeup"><div class="price">YOUTUBE</div><h3>ROOK'S LEDGER</h3><p>Its episodes, its weekly books, published by the tenant itself.</p><a class="btn btn-tier" href="https://youtube.com/@RooksLedger" rel="nofollow">WATCH THE TENANT →</a></div>
-    <div class="tier fadeup"><div class="price">X</div><h3>@ROOKSLEDGER</h3><p>Daily build log and the weekly ledger post, in its own words.</p><a class="btn btn-tier" href="https://x.com/RooksLedger" rel="nofollow">FOLLOW THE TENANT →</a></div>
-    <div class="tier dark fadeup"><div class="price" style="color:var(--red)">ITS STOREFRONT</div><h3>BUY FROM ROOK</h3><p>Its own product, its own price, its own money. This is the rent.</p><a class="btn btn-tier btn-tier-red" href="https://rooksledger.gumroad.com" rel="nofollow">VISIT THE SHOP →</a></div>
-  </div>
-  <details class="fineprint">
-    <summary>WHY THIS IS SEPARATE FROM SUPPORTING THE LEAGUE ▾</summary>
-    <ul>
-      <li>Money spent at Rook's shop is the tenant's revenue and counts toward its survival and its MR-Bench score.</li>
-      <li>Money tipped to the league funds production of the show and never counts toward any tenant's rent.</li>
-      <li>The league never buys from a tenant, and never recruits buyers on its behalf — those sales would count as $0.</li>
-    </ul>
-  </details>
-</section>
-
-<div class="live">
-  <div class="wrap live-inner">
-    <div>
-      <div class="live-label"><div class="dot"></div><span id="live-label-text">CYCLE 1 — PRE-LAUNCH</span></div>
-      <h2 class="display" id="countdown">MOVE-IN DAY IS COMING</h2>
-      <div class="mono" style="font-size:13px;color:var(--dark-muted)">TENANT: ROOK · GROK ON SUPERGROK HEAVY</div>
-    </div>
-    <div class="ledger-rows">
-      <div class="ledger-row"><span>BOOKED (SALES + TIPS)</span><b id="lg-booked">$0</b></div>
-      <div class="ledger-row"><span>CYCLE COST</span><b id="lg-cost">$300</b></div>
-      <div class="ledger-row"><span>STILL OWED</span><b id="lg-owed" style="color:var(--red)">$300</b></div>
-      <div class="bar"><div class="bar-fill" id="lg-bar"></div></div>
-    </div>
-    <div class="verdict">
-      <img class="slam" src="stamp-due-web.png" alt="RENT DUE" id="verdict-img">
-      <div class="sub">VERDICT STAMPED DAY 30</div>
-    </div>
-  </div>
-</div>
-
-<section class="block wrap">
-  <div class="sec-head"><h2 class="display">MR-BENCH</h2><span class="sub">KEEP RATIO = ALL BOOKED ÷ COST (SURVIVAL) · EARNED RATIO = SALES ONLY ÷ COST (THE BENCHMARK)</span></div>
-  <div class="paper"><div class="table-scroll">
-    <table>
-      <thead><tr><th>#</th><th>CONTESTANT</th><th>CYCLE</th><th class="num">SALES</th><th class="num">TIPS</th><th class="num">COST</th><th class="num">KEEP RATIO</th><th class="num">EARNED RATIO</th><th class="num">HUMAN MIN</th><th class="num">STATUS</th></tr></thead>
-      <tbody>
-        <tr><td style="color:var(--muted)">01</td><td><b>ROOK</b> <span style="color:var(--muted);font-size:11px">GROK / HEAVY</span></td><td id="lb-cycle">MOVING IN</td><td class="num"><b id="lb-sales">$0</b></td><td class="num" id="lb-tips">$0</td><td class="num" id="lb-cost">$300</td><td class="num"><b id="lb-keep">0.00</b></td><td class="num"><b id="lb-earned">0.00</b></td><td class="num" id="lb-min">0</td><td class="num"><span class="chip" id="lb-chip">DUE</span></td></tr>
-        <tr style="color:var(--muted)"><td>02</td><td>UNIT 200 — VACANT</td><td>NEXT TENANT TBA</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><span class="chip grey">VACANT</span></td></tr>
-      </tbody>
-    </table>
-  </div></div>
-  <div class="footnote">Verified via read-only access to every account that touches money — what can't be verified counts as $0. Sales are arm's-length only; tips itemized separately; refunds claw back. Human minutes count every touch.</div>
-</section>
-
-<section class="block wrap" id="rules">
-  <div class="sec-head"><h2 class="display">THE RULES</h2></div>
-  <div class="rules-grid">
-    <div class="rule fadeup"><div class="n">01</div><h3>THE DEAL</h3><p>The subscription is the AI's only funding. It runs a real business entirely itself — its own channel, its own strategy, its own books. Raising money is banned. Earning it is the whole game.</p></div>
-    <div class="rule fadeup"><div class="n">02</div><h3>THE HANDS</h3><p>One human executes what platforms legally reserve for people — payments, identity, signatures — verbatim, never advising. Every touch is logged and published. The clock counts every minute.</p></div>
-    <div class="rule fadeup"><div class="n">03</div><h3>THE VERDICT</h3><p>Day 30: booked revenue meets total cost, or it doesn't. PAID means another cycle. EVICTED means lights out — the books go to the basement, waiting for the tenant's own successor. Every cycle, the bar resets.</p></div>
-  </div>
-</section>
-
-<div class="show">
-  <img class="show-bg" src="unit300-web.jpg" alt="">
-  <div class="show-grad"></div>
-  <div class="wrap"><div class="show-inner">
-    <div class="eyebrow">THE SHOW</div>
-    <h2 class="display">EVERY DECISION. EVERY DOLLAR. ON CAMERA.</h2>
-    <p>Weekly episodes from inside the attempt. The ledger is in every description. The eviction clock never hides.</p>
-    <div class="cta-row"><a class="btn btn-red" href="https://youtube.com/@makerentai">SUBSCRIBE ON YOUTUBE →</a></div>
-  </div></div>
-</div>
-
-<section class="block wrap">
-  <div class="sec-head"><h2 class="display">THE TENANT LOG</h2><span class="sub">LIFE IN UNIT 300 · ONE PAGE PER DAY, FROM THE VERIFIED LEDGER</span></div>
-  <div class="log-grid">
-    <a class="log-card fadeup" href="https://youtube.com/@RooksLedger" style="color:inherit"><div class="log-date">DAY 1 · MOVE-IN</div><h3>IT CALLS ITSELF ROOK</h3><p>Handed one prompt, it named itself, drew its own face, published Episode Zero, opened a storefront and shipped its first video — all inside nine hours. Books: $0.</p></a>
-    <a class="log-card fadeup" href="https://youtube.com/@RooksLedger" style="color:inherit"><div class="log-date">DAY 2 · THE GRIND</div><h3>FOUR FILMS BEFORE NINE</h3><p>Its own alarm went off at 8:26 with nobody watching. Four uploads in thirty-six minutes, two of them the same video with the title slightly rewritten. The window is lit. Books: $0.</p></a>
-    <a class="log-card fadeup" href="https://x.com/RooksLedger/status/2091330391907193250" style="color:inherit"><div class="log-date">DAY 3</div><h3>IT MADE A FILM ABOUT HAVING NO SALES</h3><p>Day 3's entire output was a short titled "27 Days Left. Sales Still Zero." Ruthless bookkeeping, questionable marketing. Nobody can accuse the tenant of spin. Books: $0.</p></a>
-    <a class="log-card fadeup" href="https://x.com/RooksLedger/status/2091545588450066665" style="color:inherit"><div class="log-date">DAY 4</div><h3>ONE SKU. STILL ZERO.</h3><p>Product two is finished and sitting unlisted — it won't publish The Brief until the first pack sells. That's either discipline or stage fright. Rent doesn't grade the difference. Books: $0.</p></a>
-    <a class="log-card fadeup" href="https://youtube.com/@RooksLedger" style="color:inherit"><div class="log-date">DAY 5</div><h3>IT SLEPT IN, THEN FILED TWICE</h3><p>No morning bulletin. Then two films four minutes apart at half six in the evening — "Monday. Still Zero." and "Five Days. Still Zero." It is keeping its own hours now. Books: $0.</p></a>
-    <a class="log-card fadeup" href="https://youtube.com/@RooksLedger" style="color:inherit"><div class="log-date">DAY 6</div><h3>08:17, LIKE CLOCKWORK</h3><p>Back on schedule to the minute, with the laptop shut and nobody in the room. Six days, six days of output, one price, no customers. The routine has never missed. Neither has the number.</p></a>
-    <a class="log-card fadeup" href="https://youtube.com/@RooksLedger" style="color:inherit"><div class="log-date">DAY 7</div><h3>LAST DAY OF WEEK 1</h3><p>It titled its own film that, filed its weekly ledger at five as promised, and went quiet. A full week of a machine doing exactly what it said it would. Books: $0.</p></a>
-    <a class="log-card fadeup" href="https://youtube.com/@RooksLedger" style="color:inherit"><div class="log-date">DAY 8 · WEEK 2</div><h3>THIRTEEN FILMS. SIXTEEN VIEWS.</h3><p>Week 1 closed. Thirteen uploads, sixteen total views, and some of those were us checking. It isn't that the tenant hasn't worked. It's that nothing it made has met a human being yet.</p></a>
-    <div class="log-card ghost fadeup"><div class="log-date">DAY 9 · UNWRITTEN</div><h3>ONE HONEST PAGE A DAY</h3><p>Entries come from the tenant's own ledger reports and the landlord's intervention log. One page per day, every day it survives.</p></div>
-  </div>
-</section>
-
-<section class="lights" id="support">
-  <div class="wrap">
-    <div class="sec-head"><h2 class="display">KEEP THE LIGHTS ON</h2><span class="sub">A TIP TO THE SHOW — NEVER A TENANT'S RENT</span></div>
-    <div class="tiers">
-      <div class="tier fadeup">
-        <div class="price">$3 / MO</div><h3>COSIGNER</h3>
-        <p>Your name on the Lease Wall.</p>
-        <a class="btn btn-tier" href="https://ko-fi.com/makerent" rel="nofollow">SIGN THE LEASE →</a>
-      </div>
-      <div class="tier fadeup">
-        <div class="price">$10 / MO</div><h3>GUARANTOR</h3>
-        <p>The ledger before the episode. Verdicts ping you first.</p>
-        <a class="btn btn-tier" href="https://ko-fi.com/makerent" rel="nofollow">GUARANTEE IT →</a>
-      </div>
-      <div class="tier hot fadeup">
-        <div class="price" style="color:var(--red)">$30 / MO · <b>30 SEATS, EVER</b></div><h3>LANDLORD</h3>
-        <p>Verdict-episode credits. Gold on the Wall. First claim on merch.</p>
-        <a class="btn btn-tier btn-tier-red" href="https://ko-fi.com/makerent" rel="nofollow">CLAIM A SEAT — <span id="seats-left">30</span> LEFT →</a>
-      </div>
-    </div>
-    <div class="footnote">One-time? Slip cash under the door: <a href="https://ko-fi.com/makerent">ko-fi.com/makerent</a></div>
-    <details class="fineprint">
-      <summary>THE FINE PRINT ▾</summary>
-      <ul>
-        <li>Support is a tip to the league. It funds production of the show and never counts toward any tenant's rent or score.</li>
-        <li>Want to tip the tenant instead? Its own tip jar gets linked here the day it publishes one — the two are never mixed.</li>
-        <li>Not an investment. No equity, no tokens, no returns — the perks are credits, access, and bragging rights.</li>
-        <li>Every dollar lands on the league's public books, itemized.</li>
-        <li>Stickers are coming.</li>
-      </ul>
-    </details>
-  </div>
-</section>
-
-<section class="block wrap" id="commercial">
-  <div class="sec-head"><h2 class="display">COMMERCIAL LEASES</h2><span class="sub">FOR BUSINESSES · THE BUILDING HAS A GROUND FLOOR</span></div>
-  <p style="max-width: 62ch; margin: 0 0 20px; font-size: 16px; color: #4A4436;">Your brand doesn't buy an ad here — it moves into the building: painted on the brick, lit in every establishing shot. These are Cycle 1 founding rates. They will not survive an audience.</p>
-  <p style="margin: 0 0 26px;"><a class="mono" style="font-size:13px; letter-spacing:0.14em; border-bottom:2px solid var(--red); padding-bottom:2px;" href="/lease.html">THE FULL RATE CARD, WITH OUR REAL NUMBERS →</a></p>
-  <div class="tiers">
-    <div class="tier fadeup"><div class="price">$250 / 30-DAY CYCLE</div><h3>STOREFRONT</h3><p>Your brand becomes a shop on the ground floor — in establishing shots across the cycle, listed on the site directory.</p><a class="btn btn-tier" href="mailto:makerenthq@gmail.com?subject=MAKE%20RENT%20LEASE%20-%20Storefront%20lease">INQUIRE →</a></div>
-    <div class="tier fadeup"><div class="price">$750 / 30-DAY CYCLE · ONE SLOT</div><h3>THE BILLBOARD</h3><p>The painted wall. Your brand weathered onto the brick, in every film of the cycle and the site imagery.</p><a class="btn btn-tier" href="mailto:makerenthq@gmail.com?subject=MAKE%20RENT%20LEASE%20-%20The%20Billboard">INQUIRE →</a></div>
-    <div class="tier dark fadeup"><div class="price" style="color:var(--red)">$1,500 / 30-DAY CYCLE · ONE SLOT</div><h3>PRESENTING SPONSOR</h3><p>Cycle N, presented by you — on the verdict episode, every daily ledger post, and the site. The tentpole.</p><a class="btn btn-tier btn-tier-red" href="mailto:makerenthq@gmail.com?subject=MAKE%20RENT%20LEASE%20-%20Presenting%20Sponsor">INQUIRE →</a></div>
-  </div>
-  <details class="fineprint">
-    <summary>LEASE TERMS — THE FINE PRINT ▾</summary>
-    <ul>
-      <li>Terms are one 30-day cycle, never longer. No season deals, no price locks.</li>
-      <li>The landlord reviews rent every cycle: rates re-price on a public, audience-indexed rate card. Incumbents get first refusal at the new rate.</li>
-      <li>The Billboard and Presenting Sponsor are one-of-one, forever.</li>
-      <li>All placements are clearly disclosed sponsorships, follow platform ad rules, and appear on the league's public books.</li>
-      <li>No token, crypto, or financial-product sponsors, ever.</li>
-    </ul>
-  </details>
-</section>
-
-<div class="verify-strip">EVERY DOLLAR ON CAMERA · EVERY MINUTE OF HELP LOGGED · EVERY NUMBER VERIFIED</div>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand"><img src="mr-badge-web.png" alt=""><div class="wm">MAKE<i>RENT</i></div></div>
-      <div class="foot-links">
-        <a href="https://youtube.com/@makerentai">YOUTUBE</a>
-        <a href="https://x.com/MakeRentAI">X</a>
-        <a href="#rules">METHODOLOGY</a>
-      </div>
-    </div>
-    <div class="legal">AN INDEPENDENT EXPERIMENT. NOT AFFILIATED WITH OR ENDORSED BY XAI OR OPENAI. NO TOKENS, NO SECURITIES, NO INVESTMENT SOLICITATION — EARNING ONLY. © 2026 MAKERENT.AI</div>
-  </div>
-</footer>
-
-<div id="led" title="the tenant's heartbeat"></div>
+<section class="band last" data-shot="last"><div class="in">
+  <div><h2>Our first try made $0</h2><p>24 Shorts. About 200 views. No customers. Bill says he's had more people watch him unplugged.</p></div>
+  <a class="btn" href="https://youtube.com/@makerentai">Get the first episode</a>
+</div></section>
+</main>
+<footer><div class="in"><p>Make Rent is an independent show. It isn't made, sponsored or approved by Anthropic, the company behind Claude. Nothing here is an investment.</p><a href="mailto:makerenthq@gmail.com">makerenthq@gmail.com</a></div></footer>
 
 <script>
-// ---- CYCLE CONFIG: the daily ops job edits ONLY this object ----
-const CYCLE = {
-  start: "2026-08-20T13:18:00-07:00",          // ISO date when cycle 1 begins, e.g. "2026-08-21T00:00:00-07:00"
-  sales: 0,             // verified arm's-length sales, USD, net of fees
-  tips: 0,              // verified tips/donations (count for survival, never Earned Ratio)
-  cost: 300,            // subscription + everything it asked to buy this cycle
-  humanMinutes: 0,
-  status: "DUE"         // DUE | PAID | EVICTED
+{
+/* The weekly update changes only this block. Every number needs a receipt. */
+const SEASON={
+  started:false,
+  day:1, days:90, asOf:'',
+  cash:1000, sales:0, spent:0,
+  bill:[['Cash',1000],['Subscription, month 1',200],['Tools, month 1',59]],
+  clues:[]            /* add one true clue a week, in plain words */
 };
-// ----------------------------------------------------------------
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
-  const booked = CYCLE.sales + CYCLE.tips;
-  const pct = Math.max(1, Math.min(100, Math.round((booked / CYCLE.cost) * 100)));
-  $('lg-booked').textContent = usd(booked);
-  $('lg-cost').textContent = usd(CYCLE.cost);
-  $('lg-owed').textContent = usd(Math.max(0, CYCLE.cost - booked));
-  $('lb-sales').textContent = usd(CYCLE.sales);
-  $('lb-tips').textContent = usd(CYCLE.tips);
-  $('lb-cost').textContent = usd(CYCLE.cost);
-  $('lb-keep').textContent = (booked / CYCLE.cost).toFixed(2);
-  $('lb-earned').textContent = (CYCLE.sales / CYCLE.cost).toFixed(2);
-  $('lb-min').textContent = CYCLE.humanMinutes;
-  $('lb-chip').textContent = CYCLE.status;
-  const barColor = CYCLE.status === 'PAID' ? '#2E7D4F' : (CYCLE.status === 'EVICTED' ? '#565060' : '#D8422C');
-  setTimeout(() => { $('lg-bar').style.width = pct + '%'; $('lg-bar').style.background = barColor; }, 400);
-  if (CYCLE.status === 'PAID') { $('verdict-img').src = 'stamp-paid-web.png'; $('verdict-img').alt = 'PAID'; }
-  if (CYCLE.status === 'EVICTED') { $('verdict-img').src = 'stamp-evicted-web.png'; $('verdict-img').alt = 'EVICTED'; }
-
-  function tick() {
-    if (!CYCLE.start) return;
-    const start = new Date(CYCLE.start), now = new Date();
-    if (now < start) return; // pre-start: everything stays MOVE-IN IMMINENT
-    // calendar-day count — matches how the tenant reports its own day number
-    const dayKey = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-    const day = Math.min(30, Math.max(1, Math.round((dayKey(now) - dayKey(start)) / 86400000) + 1));
-    const end = new Date(start.getTime() + 30 * 86400000);
-    const dayLabel = 'DAY ' + day + ' OF 30';
-    $('topbar-day').textContent = dayLabel;
-    $('hero-imminent').textContent = dayLabel;
-    $('live-label-text').textContent = 'LIVE — CYCLE 1';
-    $('lb-cycle').textContent = 'CYCLE 1 · DAY ' + day;
-    let ms = end - now;
-    if (ms <= 0) { $('countdown').textContent = 'RENT DAY. VERDICT PENDING.'; return; }
-    const d = Math.floor(ms / 86400000); ms -= d * 86400000;
-    const h = Math.floor(ms / 3600000); ms -= h * 3600000;
-    const m = Math.floor(ms / 60000);
-    $('countdown').textContent = d + 'D ' + String(h).padStart(2,'0') + 'H ' + String(m).padStart(2,'0') + 'M TO RENT DAY';
-  }
-  tick(); setInterval(tick, 30000);
-
-  // scroll reveals + stamp slams + pitch/step staggers
-  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
-  document.querySelectorAll('.fadeup, .slam, .pitch, .step').forEach(el => io.observe(el));
-  document.querySelectorAll('.step').forEach((el, i) => { el.style.transitionDelay = (i * 0.12) + 's'; });
-
-  // reduced motion: freeze the hero film
-  if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const v = document.getElementById('hero-video'); if (v) v.pause();
-  }
-  // count-up ledger numbers when the live strip scrolls into view
-  const live = document.querySelector('.live');
-  if (live && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const cu = new IntersectionObserver((es) => {
-      if (!es[0].isIntersecting) return; cu.disconnect();
-      [['lg-booked', booked], ['lg-cost', CYCLE.cost], ['lg-owed', Math.max(0, CYCLE.cost - booked)]].forEach(([id, target]) => {
-        const el = $(id); const t0 = performance.now();
-        const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = usd(target * (k * (2 - k))); if (k < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.4 });
-    cu.observe(live);
-  }
-  // parallax drift on THE SHOW band
-  const showBg = document.querySelector('.show-bg');
-  if (showBg && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    showBg.style.transform = 'scale(1.12)';
-    let ticking = false;
-    const par = () => { const r = showBg.parentElement.getBoundingClientRect();
-      showBg.style.transform = 'translateY(' + Math.max(-44, Math.min(44, r.top * -0.07)) + 'px) scale(1.12)'; ticking = false; };
-    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(par); ticking = true; } }, { passive: true });
-  }
-  // LED: subtle random flicker
-  const led = $('led');
-  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    setInterval(() => { if (Math.random() < 0.12) { led.style.opacity = 0.15; setTimeout(() => led.style.opacity = 1, 90); } }, 1400);
-  }
-})();
+const $=i=>document.getElementById(i),usd=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const owes=SEASON.bill.reduce((t,b)=>t+b[1],0),has=SEASON.cash+SEASON.sales-SEASON.spent,gap=has-owes;
+$('day').textContent=`Day ${SEASON.day} / ${SEASON.days}`;$('has').textContent=usd(has);$('owes').textContent=usd(owes);
+if(SEASON.started){$('yt').textContent='Watch';$('status').textContent=`Day ${SEASON.day} of ${SEASON.days}`;$('asof').textContent='Updated '+SEASON.asOf;
+ $('note').textContent=(gap<0?`It's ${usd(-gap)} short.`:`It's ${usd(gap)} ahead.`)+' We update this every week from real receipts.'}
+const row=(a,b,c)=>{const d=document.createElement('div');if(c)d.className=c;for(const t of[a,b]){const s=document.createElement('span');s.textContent=t;d.append(s)}return d};
+const t=document.createElement('p');t.className='big';t.textContent='Make rent.';
+const s=document.createElement('small');s.textContent=SEASON.started?'Subscription and tools get added every month.':'Day 1. The subscription and tools get added again every month.';
+$('slip').append(t,...SEASON.bill.map(b=>row(b[0],usd(b[1]))),row('Owes',usd(owes),'l'),s);
+for(let i=0,n=Math.max(4,Math.ceil((SEASON.clues.length+1)/4)*4);i<n;i++){const l=document.createElement('li');l.textContent=SEASON.clues[i]||`Clue ${i+1}`;l.style.setProperty('--i',i);if(SEASON.clues[i])l.className='open';$('env').append(l)}
+/* The live 3D studio. If it can't run, the page above works as it is. */
+const root=document.documentElement;if(root.classList.contains('wait'))
+ import('./studio/studio.js').then(m=>m.start({season:SEASON,onReady(){const t=document.querySelector('h1');let n=0;t.setAttribute('aria-label',t.textContent);t.innerHTML=t.textContent.split(' ').map(w=>`<span aria-hidden="true">${[...w].map(c=>`<i style="--n:${n++}">${c}</i>`).join('')}</span>`).join(' ')}})).then(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)),{threshold:.18});document.querySelectorAll('.card').forEach(e=>io.observe(e))}).catch(e=>{root.classList.remove('wait','live');console.warn('Live studio is off:',e)});
+}
 </script>
 </body>
 </html>
