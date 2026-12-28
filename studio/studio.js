@@ -14,15 +14,16 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 
 export async function start({season,onReady}){
 const base=new URL('.',import.meta.url),phone=matchMedia('(max-width:820px)').matches,weak=phone||navigator.hardwareConcurrency<=4;
-const [J,buf]=await Promise.all([fetch(new URL('studio.json',base)).then(r=>r.json()),fetch(new URL('studio.bin',base)).then(r=>{if(!r.ok)throw Error('model '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()})]);
+const early=window.__early||{},get=async n=>{const r=await(early[n]||fetch(new URL(n,base)));if(!r.ok)throw Error(n+' '+r.status);return r};
+/* everything downloads at once; pictures are opened off the main thread */
+const names=['room','props','bill'],pics=Promise.all(names.map(async n=>createImageBitmap(await(await get(n+(weak&&n!=='bill'?'-s':'')+'.webp')).blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}))),fonts=Promise.all(['800 40px Archivo','400 90px Anton','500 34px "IBM Plex Mono"'].map(f=>document.fonts.load(f).catch(()=>0)));pics.catch(()=>0);
+const [J,buf]=await Promise.all([get('studio.json').then(r=>r.json()),get('shapes.bin').then(r=>new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())]);
 const canvas=document.createElement('canvas');canvas.id='stage';canvas.setAttribute('aria-hidden','true');
 const R=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
 R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=1.12;R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x020204);
 const cam=new THREE.PerspectiveCamera(40,1,.2,80);
-const TL=new THREE.TextureLoader(),tex=async(n,s=true)=>{const t=await TL.loadAsync(new URL(n,base).href);t.flipY=false;if(s)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
-const atl={};await Promise.all(Object.keys(J.K).map(async n=>{atl[n]=await tex(n+(weak&&n!=='bill'?'-s':'')+'.webp')}));
-await Promise.all(['800 40px Archivo','400 90px Anton','500 34px "IBM Plex Mono"'].map(f=>document.fonts.load(f).catch(()=>0)));
+const atl={};(await pics).forEach((im,i)=>{const t=atl[names[i]]=new THREE.Texture(im);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true});await fonts;
 
 /* ---------- screens drawn live */
 const LIME='#d6fc29',RED='#ff6a3c',BONE='#f5f4ed';
@@ -77,10 +78,15 @@ function material(c){const who=c.part==='chair'?'chair':c.atlas==='bill'?'bill':
   else m=new THREE.MeshStandardMaterial({color:new THREE.Color(...i.base),roughness:Math.max(i.rough,.14),metalness:i.metal,envMapIntensity:1.4});
   if(i.emit||c.mat==='Receipt')glow[key]={m,c:m.color?.clone()};else if(c.mat==='Sky')glow.Sky={m}}
  mats[key]=m;return m}
-for(const c of J.chunks){const g=new THREE.BufferGeometry(),n=c.n,pq=new Uint16Array(buf,c.p,n*3),nq=new Int8Array(buf,c.nn,n*3),uq=new Uint16Array(buf,c.uv,n*2),p=new Float32Array(n*3),q=new Int8Array(n*4),u=new Float32Array(n*2),k=c.sz/65535,ku=c.us/65535,flip=!c.atlas;
- for(let i=0;i<n;i++){for(let a=0;a<3;a++){p[i*3+a]=pq[a*n+i]*k+c.mn[a];q[i*4+a]=nq[a*n+i]}u[i*2]=uq[i]*ku+c.u0[0];const v=uq[n+i]*ku+c.u0[1];u[i*2+1]=flip?v:1-v}
+/* shapes.bin holds steps between neighbours, not raw numbers (see pack.py). This turns them back, exactly. */
+const by=new Uint8Array(buf);let NV=0;for(const c of J.chunks)NV+=c.n;let op=0,on_=NV*6,ou=NV*9,ox=NV*13;
+for(const c of J.chunks){const g=new THREE.BufferGeometry(),n=c.n,p=new Float32Array(n*3),q=new Int8Array(n*4),u=new Float32Array(n*2),k=c.sz/65535,ku=c.us/65535,flip=!c.atlas;
+ for(let a=0,o=op;a<3;a++,o+=n)for(let i=0,v=0;i<n;i++){const z=by[o+i]|by[o+n*3+i]<<8;v=v+(z>>1^-(z&1))&65535;p[i*3+a]=v*k+c.mn[a]}op+=n*6;
+ for(let a=0;a<3;a++,on_+=n)for(let i=0,v=0;i<n;i++){const z=by[on_+i];v+=z>>1^-(z&1);q[i*4+a]=v}
+ for(let a=0,o=ou;a<2;a++,o+=n)for(let i=0,v=0;i<n;i++){const z=by[o+i]|by[o+n*2+i]<<8;v=v+(z>>1^-(z&1))&65535;const f=v*ku+c.u0[a];u[i*2+a]=a&&!flip?1-f:f}ou+=n*4;
+ const ix=new(c.wide?Uint32Array:Uint16Array)(c.i);for(let i=0,top=0,m=c.i;i<m;i++){const d=by[ox+i]|by[ox+m+i]<<8|by[ox+m*2+i]<<16;ix[i]=top-d;if(!d)top++}ox+=c.i*3;
  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(q,4,true));g.setAttribute('uv',new THREE.BufferAttribute(u,2));
- g.setIndex(new THREE.BufferAttribute(c.wide?new Uint32Array(buf.slice(c.ix,c.ix+c.i*4)):new Uint16Array(buf.slice(c.ix,c.ix+c.i*2)),1));const o=new THREE.Mesh(g,material(c));o.userData.mat=c.mat;parts[c.part].add(o)}
+ g.setIndex(new THREE.BufferAttribute(ix,1));const o=new THREE.Mesh(g,material(c));o.userData.mat=c.mat;parts[c.part].add(o)}
 
 /* shine only: the soft light is already baked in */
 const L=(col,pw,at,to,ang=.7)=>{const l=new THREE.SpotLight(new THREE.Color(...col),pw,0,ang,.7,2);l.position.copy(at);l.target.position.copy(to);scene.add(l,l.target);l.userData.p=pw;return l};
@@ -104,7 +110,7 @@ const PN=70,paper=new THREE.InstancedMesh(new THREE.PlaneGeometry(.1,.17),new TH
 function throwPaper(){for(let i=0;i<PN;i++)bits[i]={p:V(-1.3+Math.random()*.3-.15,.75,1.5),v:new THREE.Vector3((Math.random()-.5)*2.6,3.2+Math.random()*2.4,.4+Math.random()*1.9),r:new THREE.Euler(Math.random()*6,Math.random()*6,0),w:new THREE.Vector3(Math.random()*8-4,Math.random()*8-4,Math.random()*4-2),t:0};paper.count=PN}
 
 /* reflections taken from the room itself */
-baked.forEach(m=>m.emissiveIntensity=m.userData.k);const pm=new THREE.PMREMGenerator(R),off=V(-1,-.4,1.7);if(mirror)mirror.visible=false;parts.body.visible=false;scene.position.copy(off).negate();scene.updateMatrixWorld(true);const env=pm.fromScene(scene,.02,.1,60).texture;scene.position.set(0,0,0);parts.body.visible=true;if(mirror)mirror.visible=true;const shiny=Object.values(mats).filter(m=>m.isMeshStandardMaterial);for(const m of shiny){m.envMap=env;m.userData.e=m.envMapIntensity}pm.dispose();
+const plainMat={};baked.forEach(m=>m.emissiveIntensity=m.userData.k);const swap=[];scene.traverse(o=>{const m=o.material;if(o.isMesh&&m.isMeshStandardMaterial){swap.push([o,m]);const k=m.userData.k;o.material=plainMat[m.uuid]??=k?new THREE.MeshBasicMaterial({map:m.emissiveMap,color:new THREE.Color().setScalar(k)}):new THREE.MeshBasicMaterial({color:m.color.clone().multiplyScalar(.25),transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite})}});const pm=new THREE.PMREMGenerator(R),off=V(-1,-.4,1.7);if(mirror)mirror.visible=false;parts.body.visible=false;scene.position.copy(off).negate();scene.updateMatrixWorld(true);const env=pm.fromScene(scene,.02,.1,60).texture;scene.position.set(0,0,0);parts.body.visible=true;if(mirror)mirror.visible=true;const shiny=Object.values(mats).filter(m=>m.isMeshStandardMaterial);for(const m of shiny){m.envMap=env;m.userData.e=m.envMapIntensity}pm.dispose();for(const[o,m]of swap)o.material=m;for(const k in plainMat)plainMat[k].dispose();
 
 /* ---------- camera moves. Each stop: desktop [position, look at, lens width in degrees, slide x, slide y], then phone */
 const C=(p,t,f,x=0,y=0)=>({p:V(...p),t:V(...t),f,x,y});
@@ -143,9 +149,9 @@ addEventListener('pointermove',e=>{document.documentElement.style.cursor=e.point
 let tvMode=0,count=-1;
 
 /* ---------- every frame */
-const from=new THREE.Vector3(),look=new THREE.Vector3(),tmp=new THREE.Vector3(),q=new THREE.Quaternion(),m4=new THREE.Matrix4(),one=new THREE.Vector3(1,1,1);let last=performance.now(),T=0,sy=scrollY,slow=0,frames=0,printed=0;
+const from=new THREE.Vector3(),look=new THREE.Vector3(),tmp=new THREE.Vector3(),q=new THREE.Quaternion(),m4=new THREE.Matrix4(),one=new THREE.Vector3(1,1,1);let last=performance.now(),T=.5,sy=scrollY,slow=0,frames=0,printed=0;
 function stops(){const y=sy;let i=0;while(i<marks.length-1&&y>=marks[i+1].y)i++;const a=marks[i],b=marks[i+1];if(!b)return[a.k,a.k,0];const hold=Math.max(a.y,a.e);const t=clamp((y-mix(a.y,hold,.75))/Math.max(1,b.y-mix(a.y,hold,.75)));return[a.k,b.k,ease(clamp((t-.12)/.76))]}
-function frame(now){requestAnimationFrame(frame);if(document.hidden){last=now;return}const real=(now-last)/1000,dt=Math.min(.05,real);last=now;tick(dt);
+function frame(now){requestAnimationFrame(frame);if(document.hidden){last=now;return}const real=(now-last)/1000,dt=Math.min(.05,real);last=now;tick(T<3.2?dt*1.5:dt);
  frames++;if(T>4&&real<.2){slow+=real>.027?1:-.6;slow=Math.max(0,slow);if(slow>45&&dpr>.8){dpr=Math.max(.8,dpr*.8);slow=0;if(mirror&&dpr<1.1)mirror.visible=false;size()}}}
 function tick(dt){T+=dt;sy=mix(sy,scrollY,1-Math.exp(-dt*7));const[a,b,t]=stops(),pi=W/H<.9?1:0,A=SHOTS[a][pi],B=SHOTS[b][pi],cur=t>.5?b:a;
  /* lights come on */
@@ -189,6 +195,6 @@ function tick(dt){T+=dt;sy=mix(sy,scrollY,1-Math.exp(-dt*7));const[a,b,t]=stops(
  fin.uniforms.t.value=T;fin.uniforms.g.value=T<2.4?.5*(1-room):flick;comp.render(dt);
  /* speech bubble follows his head */
  const show=T>3&&line&&(H>560);tmp.copy(V(-1.32,1.1,2.36));tmp.project(cam);const bx=(tmp.x*.5+.5)*W,by=(-tmp.y*.5+.5)*H;const vis=show&&bx>40&&bx<W-40&&by>30&&by<H*.8;say.className=vis?'on':'';if(vis){const s=line.slice(0,Math.floor(typed));if(say.textContent!==s)say.textContent=s;const w=say.offsetWidth;say.style.transform=`translate(${clamp(bx-w*.42,12,W-w-12).toFixed(1)}px,${Math.max(12,by-say.offsetHeight-14).toFixed(1)}px)`}}
-addEventListener('resize',size);new ResizeObserver(measure).observe(document.body);document.documentElement.classList.add('live');size();sy=scrollY;sp.set.x=sp.bill.x=sp.lit.x=1;tick(.001);onReady?.();requestAnimationFrame(t=>{last=t;frame(t)});
+addEventListener('resize',size);new ResizeObserver(measure).observe(document.body);size();sy=scrollY;sp.set.x=sp.bill.x=sp.lit.x=1;R.setRenderTarget(comp.renderTarget1);await R.compileAsync(scene,cam).catch(()=>0);R.setRenderTarget(null);tick(.001);document.documentElement.classList.add('on');onReady?.();requestAnimationFrame(t=>{last=t;frame(t)});
 window.__studio={step(s,n=1){for(let i=0;i<n;i++)tick(s)},jump(y){scrollTo(0,y);sy=y},info:()=>({calls:R.info.render.calls,tris:R.info.render.triangles,dpr,T,shot,frames}),cam,SHOTS,parts,R,tick,say,hits:Object.fromEntries(HIT.map(([n,p])=>[n,()=>{const v=p.clone().project(cam);return[(v.x*.5+.5)*W,(-v.y*.5+.5)*H]}]))};
 }
